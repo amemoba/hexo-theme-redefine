@@ -29,9 +29,15 @@ sticky: 屋根
 # 菜单翻译
 # ----------------------------------------
 home: トップページ
+iphone_repair: iPhone 修理料金
+ipad_repair: iPad 修理料金
+data_recovery: データ復旧料金
+shop: 店舗情報
 iphone_purchase: iPhone 買取
-archive: ファイル
-archives: ファイル
+menu: メニュー
+call: 電話
+archive: アーカイブ
+archives: アーカイブ
 about: について
 links: リンク
 friends: フレンドシップリンク
@@ -49,6 +55,16 @@ wordcount: 字
 min2read: 分
 changelog: ログを更新
 status: 状態
+
+# ----------------------------------------
+# Amemoba
+# ----------------------------------------
+price_list: 修理料金
+shop_info: 店舗情報
+updated_on: 更新日
+Page Not Found: ページが見つかりません
+not_found: お探しのページが見つかりませんでした。
+back_home: トップページへ戻る
 
 # ----------------------------------------
 # 页脚

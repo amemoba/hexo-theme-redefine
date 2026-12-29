@@ -1,8 +1,4 @@
 <div class="nf-container">
-    <div class="nf-text">
-        <h1>404 Page Not Found</h1>
-    </div>
-    <div class="nf-button">
-        <a href="/" class="button large center"><i class="fa-regular fa-house"></i> Go Back Home</a>
-    </div>
+    <p><%= __('not_found') %></p>
+    <a class="am-button am-button--red" href="<%= config.root %>"><%= __('back_home') %><i class="fa-regular fa-angle-right"></i></a>
 </div>

@@ -1,6 +1,5 @@
 <%- renderJS([
     'js/libs/Swup.min.js',
-    'js/libs/SwupSlideTheme.min.js',
     'js/libs/SwupScriptsPlugin.min.js',
     'js/libs/SwupProgressPlugin.min.js',
     'js/libs/SwupScrollPlugin.min.js',
@@ -14,10 +13,7 @@
             }),
             new SwupProgressPlugin(),
             new SwupScrollPlugin({
-                offset: 80,
-            }),
-            new SwupSlideTheme({
-                mainElement: ".main-content-body",
+                offset: 48,
             }),
             new SwupPreloadPlugin(),
         ],

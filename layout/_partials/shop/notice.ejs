@@ -1,0 +1,16 @@
+<%
+const shop = shop_info();
+const hasShopSection = is_home() || (is_post() && split_shop(page.content).shop);
+%>
+<% if (shop && (shop.hours || shop.holidays)) { %>
+    <div class="am-notice">
+        <div class="am-wrap">
+            <p>
+                <% [shop.hours, shop.holidays].filter(Boolean).forEach((row) => { %>
+                    <span><%= row.label %>　<%- row.value %></span>
+                <% }) %>
+            </p>
+            <a href="<%= hasShopSection ? '#shop' : url_for('/') + '#shop' %>"><%= __('shop_info') %><i class="fa-regular fa-angle-right"></i></a>
+        </div>
+    </div>
+<% } %>

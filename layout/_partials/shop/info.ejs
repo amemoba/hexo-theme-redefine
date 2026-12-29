@@ -1,0 +1,28 @@
+<% if (shop) { %>
+    <section class="am-section am-shop" id="shop">
+        <h2 class="am-heading"><%= __('shop_info') %><small aria-hidden="true">SHOP</small></h2>
+        <div class="am-shop-head">
+            <h3><%= shop.name %></h3>
+            <div class="am-buttons">
+                <% if (shop.phone) { %>
+                    <a class="am-button" href="tel:<%= shop.phone %>"><i class="fa-regular fa-phone"></i><%= shop.phone %></a>
+                <% } %>
+                <% if (shop.map) { %>
+                    <a class="am-button am-button--outline" href="<%= shop.map.url %>" target="_blank" rel="noopener"><i class="fa-regular fa-location-dot"></i><%= shop.map.text %></a>
+                <% } %>
+            </div>
+        </div>
+        <dl>
+            <% shop.rows.forEach((row) => { %>
+                <div>
+                    <dt><i class="fa-regular fa-<%= row.icon %>"></i><%= row.label %></dt>
+                    <dd><%- row.value %></dd>
+                </div>
+            <% }) %>
+        </dl>
+        <div class="am-message">
+            <i class="fa-regular fa-comment-dots"></i>
+            <p><%= config.description %></p>
+        </div>
+    </section>
+<% } %>

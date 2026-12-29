@@ -32,7 +32,7 @@ defaults:
 # COLORS >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> start
 colors:
   # Primary color
-  primary: "#dc2e2f"
+  primary: "#e21919"
   # Secondary color (beta)
   secondary: 
 # COLORS <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
@@ -97,8 +97,8 @@ fontawesome: # Pro v6.2.1
 
 # HOME BANNER >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> start
 home_banner:
-  # Whether to enable home banner
-  enable: true
+  # Whether to enable home banner (Amemoba uses shop_front below instead)
+  enable: false
   # style of home banner
   style: fixed # static or fixed
   # Home banner image
@@ -166,6 +166,30 @@ home_banner:
 # HOME BANNER <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
 
 
+# SHOP FRONT (Amemoba) >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> start
+# Address, phone number, opening hours and map link are not set here:
+# the theme reads them from the shop table at the end of the price pages.
+shop_front:
+  hero:
+    shop: Amemoba 神戸岡本・摂津本山店
+    # A line may only break between these parts
+    title: ['iPhone の困ったを', 'お助けします。']
+    lead: [
+      'iPhone 修理専門店です。',
+      '急に画面が動かなくなる、',
+      'カメラが使えない、',
+      '充電ができない、',
+      'データ復旧、データ移行、基盤修理など。',
+      '遠慮なくご相談ください。'
+    ]
+  # Cards on the home page, in this order: post file name and Font Awesome icon
+  icons:
+    iphone-list: mobile-screen
+    ipad-list: tablet-screen-button
+    repair-fee: hard-drive
+# SHOP FRONT (Amemoba) <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
+
+
 # NAVIGATION BAR >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> start
 navbar:
   # Auto hide navbar
@@ -177,12 +201,19 @@ navbar:
     transparency: 35 #percent (10-99)
   # Navbar links
   links:
+    # Labels are translated in languages/ja.yml
     Home:
       path: /
-      icon: fa-regular fa-house # can be empty
+    iPhone_Repair:
+      path: /iphone-list/
+    iPad_Repair:
+      path: /ipad-list/
+    Data_Recovery:
+      path: /repair-fee/
+    Shop:
+      path: /#shop
     iPhone_Purchase:
       path: https://amemoba.com/smartphone/iphone/
-      icon: fa-light fa-mobile
     # Archives: 
     #   path: /archives 
     #   icon: fa-regular fa-archive # can be empty

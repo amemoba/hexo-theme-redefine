@@ -1,0 +1,19 @@
+<% const hero = theme.shop_front.hero; %>
+<section class="am-hero">
+    <div class="am-wrap">
+        <div class="am-hero-heading">
+            <p class="am-hero-shop"><%= hero.shop %></p>
+            <h2><%- hero.title.map((part) => `<span>${part}</span>`).join('') %></h2>
+        </div>
+        <div class="am-hero-visual" aria-hidden="true"></div>
+        <div class="am-hero-body">
+            <p><%= hero.lead.join('') %></p>
+            <div class="am-buttons">
+                <a class="am-button am-button--red" href="#price"><%= __('price_list') %><i class="fa-regular fa-angle-down"></i></a>
+                <% if (shop_info()) { %>
+                    <a class="am-button" href="#shop"><%= __('shop_info') %><i class="fa-regular fa-angle-down"></i></a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</section>

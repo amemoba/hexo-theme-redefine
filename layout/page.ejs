@@ -14,7 +14,10 @@
             <%- partial('_partials/navbar') %>
         </div>
 
-        <div class="main-content-body">
+        <%- partial('_partials/shop/notice') %>
+        <%- partial(is_home() ? '_partials/shop/hero' : '_partials/shop/page-title') %>
+
+        <div class="main-content-body transition-fade">
 
             <% if (is_home() && theme.home.sidebar.enable === true && theme.home.sidebar.position === "left") { %>
                 <%- partial('_partials/home-sidebar') %>
@@ -23,7 +26,7 @@
             <div class="main-content">
 
                 <% if (is_home()) { %>
-                    <%- partial('_partials/home-content') %>
+                    <%- partial('_partials/shop/home') %>
                     <div class="comment-container pjax"></div>
                 <% } else if (is_archive()) { %>
                     <%- partial('archive-content') %>

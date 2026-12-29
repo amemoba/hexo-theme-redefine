@@ -1,55 +1,6 @@
 <div class="post-page-container">
     <div class="article-content-container">
 
-        <div class="article-title">
-            <% if (page.cover || page.banner || (page.thumbnail && page.thumbnail !== false)) { %>
-                <% let articleCover = "";
-                if (page.cover && page.cover.includes("/")) {
-                articleCover = page.cover;
-                } else if (page.banner && page.banner.includes("/")) {
-                articleCover = page.banner;
-                } else if (page.thumbnail && page.thumbnail !== null) {
-                articleCover = page.thumbnail;
-                } else if (config.marked.postAsset && config.marked.postAsset == true) {
-                articleCover = [page.path, page.cover || page.banner].join("/");
-                }
-                %>
-                <% if (articleCover) { %>
-                <img src="<%= url_for(articleCover) %>" alt="<%= page.title %>" class="max-w-none"/>
-                <% } %>
-                <h1 class="article-title-cover"><%= page.title %></h1>
-            <% } else { %>
-                <h1 class="article-title-regular"><%= page.title %></h1>
-            <% } %>
-            </div>
-            
-                    
-        
-        <% if (theme.info.author || config.author) { %>
-            <div class="article-header flex flex-row gap-2 items-center">
-                <div class="avatar w-[46px] h-[46px] flex-shrink-0 rounded-medium border border-border-color p-[1px]">
-                    <%- image_tag((typeof page.avatar === "string" && (page.avatar)) || page.author?.avatar || theme.defaults.avatar) %>
-                </div>
-                <div class="info flex flex-col justify-between">
-                    <div class="author flex items-center">
-                        <span class="name text-default-text-color text-lg font-semibold"><%= (typeof page.author === "string" && (page.author)) || page.author?.name || theme.info.author || config.author %></span>
-                        <% if (theme.hasOwnProperty('articles') && theme.articles.author_label.enable === true) { %>
-                            <span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1"><%- getAuthorLabel(site.posts.length, theme.articles.author_label.auto, theme.articles.author_label.list) %></span>
-                        <% } %>
-                    </div>
-                    <div class="meta-info">
-                        <%- partial('_meta/article-info', {articleObject: page, index: true}) %>
-                    </div>
-                </div>
-            </div>
-        <% } else { %>
-            <div class="article-header-meta-info">
-                <div class="meta-info">
-                    <%- partial('_meta/article-info', {articleObject: page, index: true}) %>
-                </div>
-            </div>
-        <% } %>
-
         <% if (page.expires && page.expires !== "") {%>
                 <div class="note red icon article-expire hidden" id="expiration-container">
                     <i class="fa-solid fa-timer expire-icon"></i>
@@ -82,9 +33,12 @@
         <% } %>
 
 
+        <% const parts = split_shop(page.content); %>
         <div class="article-content markdown-body">
-            <%- page.content %>
+            <%- parts.body %>
         </div>
+
+        <%- partial('_partials/shop/info', {shop: parts.shop}) %>
 
         <% if (theme.articles.copyright) { %>
             <div class="post-copyright-info">

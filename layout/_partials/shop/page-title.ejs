@@ -1,0 +1,27 @@
+<%
+let heading = is_post() ? page.title : page.title ? __(page.title) : '';
+if (is_archive()) {
+    heading = __('archive');
+    if (is_month()) {
+        heading += ': ' + page.year + '/' + page.month;
+    } else if (is_year()) {
+        heading += ': ' + page.year;
+    }
+} else if (is_category()) {
+    heading = __('category') + ': ' + page.category;
+} else if (is_tag()) {
+    heading = __('tag') + ': ' + page.tag;
+}
+%>
+<div class="am-page-title">
+    <div class="am-wrap"><h1><%= heading %></h1></div>
+</div>
+<div class="am-crumbs am-wrap">
+    <ol>
+        <li><a href="<%= config.root %>"><i class="fa-regular fa-house"></i><%= __('home') %></a></li>
+        <li aria-current="page"><%= heading %></li>
+    </ol>
+    <% if (is_post() && page.updated) { %>
+        <p><%= __('updated_on') %> <time datetime="<%= date_xml(page.updated) %>"><%= date(page.updated, config.date_format) %></time></p>
+    <% } %>
+</div>

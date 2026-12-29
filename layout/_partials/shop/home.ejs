@@ -1,0 +1,29 @@
+<%
+const icons = theme.shop_front.icons || {};
+// The cards follow the order of shop_front.icons; any other post comes after them.
+const order = Object.keys(icons);
+const rank = (post) => (order.includes(post.slug) ? order.indexOf(post.slug) : order.length);
+const posts = page.posts.toArray().sort((a, b) => rank(a) - rank(b));
+%>
+<section class="am-section" id="price">
+    <h2 class="am-heading"><%= __('price_list') %><small aria-hidden="true">PRICE</small></h2>
+    <ul class="am-cards">
+        <% posts.forEach((post) => { %>
+            <li>
+                <a class="am-card" href="<%- url_for(post.path) %>">
+                    <span class="am-card-icon"><i class="fa-regular fa-<%= icons[post.slug] || 'screwdriver-wrench' %>"></i></span>
+                    <span class="am-card-text">
+                        <strong><%= post.title %></strong>
+                        <span><%= lead_sentences(post.description || strip_html(post.content)) %></span>
+                    </span>
+                    <span class="am-card-more"><%= __('read_more') %><i class="fa-regular fa-angle-right"></i></span>
+                </a>
+            </li>
+        <% }) %>
+    </ul>
+    <% if (page.total > 1) { %>
+        <%- partial('_widgets/paginator', {pageObject: page}) %>
+    <% } %>
+</section>
+
+<%- partial('_partials/shop/info', {shop: shop_info()}) %>

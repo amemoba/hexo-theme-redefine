@@ -26,7 +26,7 @@
     <%- renderCSS('assets/odometer-theme-minimal.css') %>
 <% } %>
 
-<% if (theme.home_banner.subtitle.length !== 0) { %>
+<% if (theme.home_banner.enable && theme.home_banner.subtitle.length !== 0) { %>
   <%- renderJS('js/libs/Typed.min.js') %>
   <%- renderJSModule('js/plugins/typed.js') %>
 <% } %>
