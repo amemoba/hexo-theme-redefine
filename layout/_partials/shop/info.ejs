@@ -16,7 +16,7 @@
             <% shop.rows.forEach((row) => { %>
                 <div>
                     <dt><i class="fa-regular fa-<%= row.icon %>"></i><%= row.label %></dt>
-                    <dd><%- row.value %></dd>
+                    <dd><%- keep_parts(row.value) %></dd>
                 </div>
             <% }) %>
         </dl>

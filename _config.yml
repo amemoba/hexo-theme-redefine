@@ -172,7 +172,7 @@ home_banner:
 shop_front:
   hero:
     shop: Amemoba 神戸岡本・摂津本山店
-    # A line may only break between these parts
+    # Lines break between these parts
     title: ['iPhone の困ったを', 'お助けします。']
     lead: [
       'iPhone 修理専門店です。',

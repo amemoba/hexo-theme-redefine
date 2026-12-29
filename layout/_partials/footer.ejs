@@ -10,7 +10,7 @@ const isExternal = (path) => /^https?:/.test(path);
             <% if (shop) { %>
                 <p><%= shop.name %></p>
                 <% shop.rows.filter((row) => ['住所', '電話番号'].includes(row.label)).forEach((row) => { %>
-                    <p><%= row.label %>：<%- row.value %></p>
+                    <p><%- keep_parts(row.label + '：' + row.value) %></p>
                 <% }) %>
             <% } %>
         </div>

@@ -7,7 +7,7 @@
         </div>
         <div class="am-hero-visual" aria-hidden="true"></div>
         <div class="am-hero-body">
-            <p><%= hero.lead.join('') %></p>
+            <p><%- hero.lead.map((part) => `<span class="am-part">${part}</span>`).join('') %></p>
             <div class="am-buttons">
                 <a class="am-button am-button--red" href="#price"><%= __('price_list') %><i class="fa-regular fa-angle-down"></i></a>
                 <% if (shop_info()) { %>

@@ -28,15 +28,6 @@ const ICONS = {
 
 const toText = (html) => html.replace(/<[^>]*>/g, "").trim();
 
-/**
- * Keep the parts between full-width spaces together ("6-7", "2F", the address
- * itself), so that lines break at the spaces. The text stays the same.
- */
-const keepParts = (html) =>
-  html.includes("<") || !html.includes("\u3000")
-    ? html
-    : html.replace(/[^\u3000]+/g, '<span class="am-part">$&</span>');
-
 /** Split a rendered post into its own content and the shop block. */
 function splitShop(content) {
   const block = SHOP_BLOCK.exec(content || "");
@@ -44,7 +35,7 @@ function splitShop(content) {
 
   const rows = [...block[2].matchAll(ROW)].map(([, label, value]) => ({
     label: toText(label),
-    value: keepParts(value.trim()),
+    value: value.trim(),
     icon: ICONS[toText(label)] || "circle-info",
   }));
   const find = (label) => rows.find((row) => row.label === label) || null;
@@ -80,6 +71,18 @@ hexo.extend.helper.register("shop_info", function () {
   }
   return null;
 });
+
+/**
+ * Keep the parts between full-width spaces together ("6-7", "2F", the address
+ * itself), so that lines break only between them. Every part starts with its
+ * space, and the stylesheet moves that space out of the line, so that a new
+ * line does not look indented. The text stays the same.
+ */
+hexo.extend.helper.register("keep_parts", (html) =>
+  html.includes("<") || !html.includes("\u3000")
+    ? html
+    : `<span class="am-parts">${html.replace(/\u3000*[^\u3000]+/g, '<span class="am-part">$&</span>')}</span>`,
+);
 
 /** Whole sentences from the start of a text, up to about `limit` characters. */
 hexo.extend.helper.register("lead_sentences", function (text, limit = 80) {
