@@ -1,0 +1,258 @@
+/*
+ * Amemoba brand layer for the Redefine theme.
+ * Loaded after style.css: it only overrides colors, images and decoration.
+ * Red #DC2E2F and teal #3A7B97 come from the Amemoba logo.
+ */
+
+/* ---------- Colors ---------- */
+:root,
+.light-mode {
+  --primary-color: #dc2e2f;
+  --selection-color: #dc2e2f;
+  --link-color: #2a6480;
+  --copyright-info-color: #dc2e2f;
+  --background-color: #ffffff;
+  --background-color-transparent-80: rgba(255, 255, 255, 0.95);
+  --second-background-color: #f4f8fa;
+  --third-background-color: #e9f1f5;
+  --border-color: rgba(42, 100, 128, 0.18);
+  --home-banner-img: url("/images/amemoba-bg-light.svg");
+  --home-banner-text-color: #ffffff;
+  --pjax-progress-bar-color: linear-gradient(90deg, #dc2e2f, #3a7b97);
+  --am-nav: rgba(255, 255, 255, 0.92);
+  --am-head: #2f6c87;
+  --am-line: #d3e1e8;
+  --am-button: #dc2e2f;
+  --am-button-hover: #b92324;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary-color: #f25552;
+    --selection-color: #c42a2b;
+    --link-color: #8cc4db;
+    --copyright-info-color: #f25552;
+    --background-color: #131e25;
+    --background-color-transparent-80: rgba(19, 30, 37, 0.94);
+    --second-background-color: #1a2830;
+    --third-background-color: #21323c;
+    --border-color: rgba(140, 196, 219, 0.18);
+    --home-banner-img: url("/images/amemoba-bg-dark.svg");
+    --home-banner-text-color: #f2f7f9;
+    --am-nav: rgba(19, 30, 37, 0.92);
+    --am-head: #28566b;
+    --am-line: #2b404c;
+  }
+}
+
+.dark-mode {
+  --primary-color: #f25552;
+  --selection-color: #c42a2b;
+  --link-color: #8cc4db;
+  --copyright-info-color: #f25552;
+  --background-color: #131e25;
+  --background-color-transparent-80: rgba(19, 30, 37, 0.94);
+  --second-background-color: #1a2830;
+  --third-background-color: #21323c;
+  --border-color: rgba(140, 196, 219, 0.18);
+  --home-banner-img: url("/images/amemoba-bg-dark.svg");
+  --home-banner-text-color: #f2f7f9;
+  --am-nav: rgba(19, 30, 37, 0.92);
+  --am-head: #28566b;
+  --am-line: #2b404c;
+}
+
+/* ---------- Navigation ---------- */
+.navbar-container {
+  background: var(--am-nav);
+  border-top: 4px solid #dc2e2f;
+  padding-top: 0;
+}
+
+.navbar-container .navbar-content .left .logo-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary-color);
+  font-weight: 650;
+}
+
+.navbar-container .navbar-content .left .logo-title h1 {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.navbar-container .navbar-content .left .logo-title::before {
+  content: "";
+  width: 42px;
+  height: 40px;
+  flex: none;
+  background: url("/images/amemoba-mascot.svg") center / contain no-repeat;
+}
+
+/* ---------- Home banner ---------- */
+.home-banner-container .content .description {
+  box-sizing: border-box;
+  max-width: 100vw;
+  padding: 0 20px;
+  text-align: center;
+  font-weight: 650;
+  text-wrap: balance;
+  text-shadow: 0 2px 14px rgba(14, 40, 53, 0.35);
+}
+
+.home-banner-container .content .description::before {
+  content: "";
+  width: min(300px, 62vw, 38vh);
+  aspect-ratio: 1036 / 970;
+  margin-bottom: 22px;
+  background: url("/images/amemoba-mascot.svg") center / contain no-repeat;
+  filter: drop-shadow(0 12px 18px rgba(14, 40, 53, 0.35));
+}
+
+.home-banner-container .content .description p {
+  opacity: 1;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .home-banner-container .content .description {
+    font-size: clamp(1.5rem, 7.4vw, 2rem) !important;
+    word-break: keep-all; /* keep the shop name on one line */
+  }
+}
+
+/* ---------- Home cards ---------- */
+.home-content-container .home-article-list .home-article-item .home-article-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-article-title a::before {
+  content: "\f7d9"; /* tools */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--am-head);
+  color: #fff;
+  font: 900 18px/1 "Font Awesome 6 Pro";
+}
+
+.home-article-title a[href="/iphone-list/"]::before {
+  content: "\f3cf"; /* mobile-screen */
+}
+
+.home-article-title a[href="/ipad-list/"]::before {
+  content: "\f3fa"; /* tablet-screen-button */
+}
+
+.home-article-title a[href="/repair-fee/"]::before {
+  content: "\f1c0"; /* database */
+}
+
+.home-content-container .home-article-list .home-article-item .home-article-meta-info-container > a {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--am-button);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.home-article-meta-info-container > a i,
+.markdown-body .btn i,
+.markdown-body a.button i {
+  color: inherit;
+}
+
+.home-content-container .home-article-list .home-article-item .home-article-meta-info-container > a:hover {
+  background: var(--am-button-hover);
+  color: #fff;
+}
+
+/* ---------- Article pages ---------- */
+.markdown-body h1,
+.markdown-body h2 {
+  border-bottom: 3px solid;
+  border-image: linear-gradient(90deg, #dc2e2f 72px, var(--am-line) 72px) 1;
+}
+
+.markdown-body blockquote {
+  border-left-color: #3a7b97;
+  background: var(--third-background-color);
+}
+
+.markdown-body a:not(.btn):not(.button):not(.headerlink) {
+  color: var(--link-color);
+}
+
+.post-page-container .article-content-container .article-content table {
+  width: 100%;
+  border: 1px solid var(--am-line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.post-page-container .article-content-container .article-content table th,
+.post-page-container .article-content-container .article-content table td {
+  border: 0;
+  border-bottom: 1px solid var(--am-line);
+}
+
+.post-page-container .article-content-container .article-content table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.markdown-body table thead th,
+.markdown-body > table thead th {
+  background-color: var(--am-head) !important;
+  color: #fff;
+}
+
+.markdown-body table tbody tr:nth-child(2n) {
+  background-color: var(--second-background-color);
+}
+
+.markdown-body .btn,
+.markdown-body a.button {
+  background-color: var(--am-button) !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.markdown-body .btn:hover,
+.markdown-body a.button:hover {
+  background-color: var(--am-button-hover) !important;
+}
+
+.post-page-container .article-content-container .article-content .tab-pane table th,
+.post-page-container .article-content-container .article-content .tab-pane table td {
+  padding: 10px 12px;
+}
+
+@media (max-width: 640px) {
+  .post-page-container .article-content-container .article-content table th,
+  .post-page-container .article-content-container .article-content table td,
+  .post-page-container .article-content-container .article-content .tab-pane table th,
+  .post-page-container .article-content-container .article-content .tab-pane table td {
+    padding: 9px 8px;
+  }
+}
+
+/* ---------- iPhone model picker ---------- */
+div.tabs ul.nav-tabs li.tab.active a {
+  background: var(--am-button);
+  color: #fff;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top-color: #3a7b97;
+}
