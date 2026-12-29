@@ -2,6 +2,19 @@
 <html lang="<%= config.language %>">
 <%- partial('_partials/head') %>
 <body>
+<script>
+    // Choose light or dark before the first paint, by the same rule as
+    // source/js/tools/lightDarkSwitch.js, so that the page does not flash.
+    (function () {
+        var dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        try {
+            var saved = JSON.parse(localStorage.getItem('REDEFINE-THEME-STATUS'));
+            if (saved) dark = saved.isDark;
+        } catch (e) {}
+        document.body.classList.add(dark ? 'dark-mode' : 'light-mode');
+        document.documentElement.classList.add(dark ? 'dark' : 'light');
+    })();
+</script>
 <%- body %>
 <%- partial('_partials/scripts') %>
 <% if (theme.plugins.aplayer.enable) { %>
