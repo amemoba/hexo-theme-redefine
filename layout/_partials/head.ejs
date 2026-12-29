@@ -64,7 +64,8 @@
     } else if (is_tag()) {
         title = __('tag') + ': ' + page.tag;
     } else {
-        title = __(page.title);
+        // Post titles are text, not translation keys: "%" in one stopped the page from rendering.
+        title = is_post() ? page.title : __(page.title);
     }
     %>
     <title>
